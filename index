@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ألبوم ذكرياتنا الجميلة ✨</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e8eaf6 100%);
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #777777;
+            --accent: #ad1457;
+            --accent-2: #6a1b9a;
+            --stats-bg: rgba(255, 255, 255, 0.75);
+            --input-bg: #ffffff;
+            --border-color: #dddddd;
+            --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark-mode {
+            --bg-gradient: linear-gradient(135deg, #16111c 0%, #1d1528 50%, #111626 100%);
+            --card-bg: #241b30;
+            --text-main: #f3e8ff;
+            --text-muted: #b8a9c9;
+            --accent: #ff5c9d;
+            --accent-2: #b388ff;
+            --stats-bg: rgba(36, 27, 48, 0.85);
+            --input-bg: #1a1324;
+            --border-color: #3d2e52;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+            text-align: center;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        header {
+            padding: 25px 10px 15px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: var(--accent);
+            font-size: 2.3rem;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: var(--accent-2);
+            font-size: 1.1rem;
+            margin: 0 0 15px;
+        }
+
+        .stats {
+            display: inline-block;
+            background: var(--stats-bg);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--accent), var(--accent-2));
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            font-size: 0.98rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(173, 20, 87, 0.25);
+            transition: transform 0.2s, opacity 0.2s;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .search-box {
+            max-width: 520px;
+            margin: 0 auto 28px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 44px 12px 18px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, background 0.35s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            cursor: pointer;
+            display: block;
+        }
+
+        .card-content {
+            padding: 15px;
+            text-align: right;
+        }
+
+        .card-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .card-text {
+            font-size: 1rem;
+            color: var(--text-main);
+            line-height: 1.55;
+            white-space: pre-wrap;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #d32f2f;
+        }
+
+        /* نافذة إضافة ذكرى */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            color: var(--text-main);
+            padding: 25px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            text-align: right;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+            color: var(--accent);
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-save {
+            flex: 1;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: var(--border-color);
+            color: var(--text-main);
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        /* نافذة تكبير الصورة */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            cursor: zoom-out;
+        }
+
+        .lightbox img {
+            max-width: 92%;
+            max-height: 86vh;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        footer {
+            margin-top: 45px;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ذكرياتنا الجميلة ❤️</h1>
+        <p class="subtitle">كل لحظة هنا تحمل قصة لا تُنسى</p>
+        <div class="stats" id="memoryCount">عدد الذكريات: 0</div>
+
+        <div class="toolbar">
+            <button class="btn" onclick="openModal()">➕ إضافة ذكرى جديدة</button>
+            <button class="btn btn-secondary" id="themeBtn" onclick="toggleTheme()">🌙 الوضع الليلي</button>
+            <button class="btn btn-secondary" onclick="exportMemories()">⬇️ تصدير نسخة</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('importInput').click()">⬆️ استيراد نسخة</button>
+            <input type="file" id="importInput" accept="application/json" style="display:none" onchange="importMemories(event)">
+        </div>
+
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="searchInput" placeholder="ابحث في الذكريات بالكلمات أو التاريخ..." oninput="renderMemories()">
+        </div>
+    </header>
+
+    <div class="gallery" id="gallery"></div>
+
+    <!-- نافذة إضافة ذكرى جديدة -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <h2>إضافة ذكرى جديدة ✨</h2>
+            <div class="form-group">
+                <label>اختر صورة من جهازك:</label>
+                <input type="file" id="photoInput" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>تاريخ الذكرى:</label>
+                <input type="date" id="dateInput">
+            </div>
+            <div class="form-group">
+                <label>اكتب قصة أو وصفاً للصورة:</label>
+                <textarea id="textInput" rows="3" placeholder="مثلاً: يوم جميل لا يُنسى أبداً..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-save" onclick="saveMemory()">حفظ الذكرى</button>
+                <button class="btn-cancel" onclick="closeModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تكبير الصورة -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="صورة مكبرة">
+    </div>
+
+    <footer>
+        صُنعت بكل حب ✨
+    </footer>
+
+    <script>
+        let memories = JSON.parse(localStorage.getItem('myMemories')) || [];
+
+        const gallery = document.getElementById('gallery');
+        const memoryCount = document.getElementById('memoryCount');
+        const searchInput = document.getElementById('searchInput');
+        const addModal = document.getElementById('addModal');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const themeBtn = document.getElementById('themeBtn');
+
+        function applySavedTheme() {
+            const isDark = localStorage.getItem('memoriesDarkMode') === 'true';
+            document.body.classList.toggle('dark-mode', isDark);
+            themeBtn.textContent = isDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+        }
+
+        function toggleTheme() {
+            const isDark = !document.body.classList.contains('dark-mode');
+            localStorage.setItem('memoriesDarkMode', isDark);
+            applySavedTheme();
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderMemories() {
+            const query = searchInput.value.trim().toLowerCase();
+            gallery.innerHTML = '';
+
+            const filtered = memories
+                .map((item, originalIndex) => ({ item, originalIndex }))
+                .filter(({ item }) =>
+                    !query ||
+                    item.text.toLowerCase().includes(query) ||
+                    item.date.toLowerCase().includes(query)
+                );
+
+            memoryCount.textContent = query
+                ? `النتائج: ${filtered.length} من أصل ${memories.length}`
+                : `عدد الذكريات: ${memories.length}`;
+
+            if (memories.length === 0) {
+                gallery.innerHTML = '<p style="grid-column: 1/-1; color: var(--text-muted); font-size: 1.1rem;">لا توجد ذكريات بعد.. اضغط على "إضافة ذكرى جديدة" لتبدأ ألبومك! 📸</p>';
+                return;
+            }
+
+            if (filtered.length === 0) {
+                gallery.innerHTML = '<p style="grid-column: 1/-1; color: var(--text-muted); font-size: 1.1rem;">لا توجد ذكريات مطابقة لبحثك.</p>';
+                return;
+            }
+
+            filtered.forEach(({ item, originalIndex }) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <button class="delete-btn" title="حذف الذكرى" onclick="deleteMemory(${originalIndex})">✕</button>
+                    <img src="${item.image}" alt="ذكرى" onclick="openLightbox('${item.image}')">
+                    <div class="card-content">
+                        <div class="card-date">📅 ${escapeHtml(item.date)}</div>
+                        <div class="card-text">${escapeHtml(item.text)}</div>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            });
+        }
+
+        function openModal() {
+            addModal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            addModal.style.display = 'none';
+            document.getElementById('photoInput').value = '';
+            document.getElementById('dateInput').value = '';
+            document.getElementById('textInput').value = '';
+        }
+
+        function saveMemory() {
+            const fileInput = document.getElementById('photoInput');
+            const date = document.getElementById('dateInput').value;
+            const text = document.getElementById('textInput').value.trim();
+
+            if (!fileInput.files[0] || !date || !text) {
+                alert('يرجى اختيار صورة وملء التاريخ والوصف أولاً.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                memories.unshift({
+                    image: e.target.result,
+                    date: date,
+                    text: text
+                });
+                try {
+                    localStorage.setItem('myMemories', JSON.stringify(memories));
+                    renderMemories();
+                    closeModal();
+                } catch (err) {
+                    alert('حجم الصورة كبير جداً للتخزين المحلي، جرّب صورة أصغر حجماً.');
+                    memories.shift();
+                }
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+        }
+
+        function deleteMemory(index) {
+            if (confirm('هل أنت متأكد من حذف هذه الذكرى؟')) {
+                memories.splice(index, 1);
+                localStorage.setItem('myMemories', JSON.stringify(memories));
+                renderMemories();
+            }
+        }
+
+        function exportMemories() {
+            const dataStr = JSON.stringify(memories, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'memories-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importMemories(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (!Array.isArray(imported)) throw new Error('Invalid format');
+                    memories = imported;
+                    localStorage.setItem('myMemories', JSON.stringify(memories));
+                    renderMemories();
+                    alert('تم استيراد الذكريات بنجاح!');
+                } catch (err) {
+                    alert('ملف النسخة الاحتياطية غير صالح.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+
+        applySavedTheme();
+        renderMemories();
+    </script>
+
+</body>
+</html>
